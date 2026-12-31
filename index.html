@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Northremote Co builds websites for small businesses. See a demo of your site first — $497 to build, $49/month for hosting and care, cancel anytime.">
+<link rel="icon" href="data:,">
+<title>Northremote Co — Websites for Small Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf3e3; --surface:#fffdf8; --surface2:#e9edf4;
+    --ink:#16233f; --muted:#475673; --line:#d9cba6;
+    --navy:#1e355e; --navy-dark:#152848; --slate:#2f5d8a;
+    --gold:#e8a33d; --gold-ink:#8a5a12;
+    --cream:#fff6e6; --chip:#f7e3be;
+    --shadow:0 18px 45px rgba(22,35,63,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:18px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.12;margin:0}
+  p{margin:0}
+  a{color:var(--gold-ink)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{padding:76px 0}
+  section[id]{scroll-margin-top:110px}
+  .kicker{font-weight:800;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:14px;text-align:center}
+  h2{font-size:clamp(2.1rem,5vw,3.1rem);max-width:19em;margin:0 auto;text-align:center}
+  .lede{font-size:1.22rem;color:var(--muted);max-width:42em;margin:18px auto 0;text-align:center}
+
+  /* Header — centered shop-sign brand, as in design B */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter:blur(10px);border-bottom:2px solid var(--line);
+  }
+  .nav{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 0 10px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:1.85rem;line-height:1.1;text-align:left}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-top:3px}
+  .mark{flex:none;width:44px;height:50px;border-radius:999px 999px 10px 10px;background:var(--navy);display:grid;place-items:center}
+  .mark svg{width:24px;height:24px}
+  .rule{width:74px;height:4px;background:var(--gold);border-radius:2px;margin:10px auto 4px}
+  .nav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+  .nav nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px}
+  .nav nav a:hover{background:var(--chip)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;padding:14px 30px;border-radius:999px;border:0;cursor:pointer;
+    font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;transition:background .15s ease;
+  }
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--gold)}
+  .btn-ghost:hover{background:var(--surface2)}
+
+  /* Hero — centered poster, arched example panel */
+  .hero{padding:64px 0 84px;text-align:center}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:52px;justify-items:center}
+  .hero-grid>div:first-child{max-width:860px}
+  .hero-grid>div:last-child{width:100%;max-width:760px}
+  .hero h1{font-size:clamp(2.9rem,7vw,4.9rem);line-height:1.08}
+  .hero h1 .hl{color:var(--slate);font-style:italic}
+  .hero .sub{font-size:1.28rem;line-height:1.55;color:var(--muted);margin:24px auto 0;max-width:38em}
+  .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+  .price-line{margin-top:28px;font-size:1.12rem}
+  .price-line strong{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.45rem}
+  .price-line span{color:var(--muted)}
+  .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0 0;padding:0;list-style:none}
+  .trust li{
+    display:flex;align-items:center;gap:9px;font-weight:700;font-size:.98rem;
+    background:var(--surface);border:2px solid var(--line);
+    padding:9px 18px;border-radius:999px;
+  }
+  .trust svg{flex:none}
+
+  /* Example mock, in the arched panel from design B */
+  .mock-card{background:var(--navy);color:var(--cream);border-radius:190px 190px 22px 22px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:44px 34px 0;justify-content:center}
+  .dot{width:11px;height:11px;border-radius:50%;background:rgba(255,246,230,.45)}
+  .mock-url{margin-left:10px;border:1px solid rgba(255,246,230,.5);border-radius:999px;padding:5px 16px;font-size:.92rem;color:var(--cream);font-weight:600}
+  .mock-body{padding:26px 40px 38px;text-align:center}
+  .mock-eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c063}
+  .mock-name{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1.15;margin-top:8px}
+  .mock-tag{color:#d6deec;margin:10px auto 0;font-size:1.05rem;max-width:32em}
+  .mock-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .mock-call{background:var(--gold);color:#16233f;font-weight:800;padding:12px 24px;border-radius:999px}
+  .mock-dir{border:2px solid rgba(255,246,230,.65);font-weight:700;padding:10px 22px;border-radius:999px}
+  .mock-services{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+  .mock-services div{border-top:1px solid rgba(255,246,230,.35);padding:13px 10px 4px;font-weight:600;font-size:1rem}
+  .mock-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,246,230,.35);color:#d6deec;font-size:.96rem;font-weight:600}
+  .mock-note{margin-top:16px;font-size:.92rem;color:#afc0d8}
+  .tabs-label{margin-top:30px;font-weight:800}
+  .type-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+  .type-tabs button{
+    font:inherit;font-weight:700;font-size:1rem;min-height:48px;padding:10px 20px;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--ink);border:2px solid var(--navy);
+  }
+  .type-tabs button:hover{background:var(--surface2)}
+  .type-tabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+  /* What customers check */
+  .checks{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px}
+  .check{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+  .check .ic{width:52px;height:58px;border-radius:999px 999px 12px 12px;background:var(--chip);display:grid;place-items:center;margin:0 auto 16px}
+  .check h3{font-size:1.18rem;margin-bottom:8px}
+  .check p{color:var(--muted);font-size:.99rem}
+  .checks-note{margin:34px auto 0;font-size:1.15rem;max-width:46em;text-align:center}
+  .checks-note strong{color:var(--gold-ink)}
+
+  /* Services */
+  .services{background:var(--surface2);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+  .svc{border:2px solid var(--line);border-radius:20px;padding:32px 28px;background:var(--bg);text-align:center}
+  .svc .ic{width:56px;height:62px;border-radius:999px 999px 12px 12px;background:var(--navy);display:grid;place-items:center;margin:0 auto 20px}
+  .svc h3{font-size:1.35rem;margin-bottom:10px}
+  .svc p{color:var(--muted)}
+  .who{margin:42px auto 0;font-size:1.12rem;color:var(--muted);max-width:48em;text-align:center}
+  .who strong{color:var(--ink)}
+
+  /* Steps — serif numerals, as in design B */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+  .step{text-align:center;padding:10px 14px}
+  .step .num{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:3rem;line-height:1;color:var(--slate);margin-bottom:14px}
+  .step h3{font-size:1.35rem;margin-bottom:10px}
+  .step p{color:var(--muted)}
+  .step .free{display:inline-block;margin-top:14px;font-weight:800;color:var(--navy);background:var(--chip);padding:5px 16px;border-radius:999px;font-size:.95rem}
+
+  /* Pricing — tilted gold badge, navy arched card */
+  .pricing{text-align:center}
+  .badge{display:inline-block;background:var(--gold);color:#16233f;font-weight:800;border-radius:999px;padding:10px 22px;transform:rotate(-3deg);font-size:1rem;margin-bottom:20px}
+  .price-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;margin-top:52px;align-items:start;text-align:left}
+  .price-card{background:var(--navy);color:var(--cream);border-radius:190px 190px 22px 22px;padding:72px 42px 42px;box-shadow:var(--shadow)}
+  .price-rows{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:center}
+  .price-row .amt{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:3.1rem;line-height:1}
+  .price-row .per{color:#d6deec;font-weight:600;margin-top:8px}
+  .price-card hr{border:0;border-top:1px solid rgba(255,246,230,.35);margin:32px 0}
+  .includes{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .includes li{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem}
+  .includes svg{flex:none;margin-top:4px}
+  .price-side{padding-top:14px}
+  .price-side h3{font-size:1.6rem;margin-bottom:16px}
+  .price-side p{color:var(--muted);margin-bottom:18px;font-size:1.08rem}
+  .price-side p strong{color:var(--ink)}
+
+  /* Remote honesty */
+  .remote-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+  .remote-grid .kicker,.remote-grid h2,.remote-grid .lede{text-align:left;margin-left:0}
+  .remote-points{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:22px}
+  .remote-points li{display:flex;gap:16px}
+  .remote-points .ic{flex:none;width:48px;height:54px;border-radius:999px 999px 10px 10px;background:var(--chip);display:grid;place-items:center}
+  .remote-points h3{font-size:1.22rem;margin-bottom:4px}
+  .remote-points p{color:var(--muted)}
+
+  /* FAQ */
+  .faq{background:var(--surface2);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+  .faq-list{margin:46px auto 0;max-width:820px;display:grid;gap:14px}
+  details{background:var(--bg);border:2px solid var(--line);border-radius:16px}
+  summary{
+    cursor:pointer;font-weight:700;font-size:1.14rem;padding:22px 26px;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:56px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none;font-size:1.6rem;font-weight:400;color:var(--gold-ink);line-height:1}
+  details[open ] .plus{transform:rotate(45deg)}
+  details .answer{padding:0 26px 24px;color:var(--muted);font-size:1.05rem;max-width:44em}
+
+  /* Contact */
+  .contact-card{
+    background:var(--surface);border:2px solid var(--line);border-radius:22px;
+    padding:44px;margin-top:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;box-shadow:var(--shadow);
+  }
+  .contact-card h3{font-size:1.5rem;margin-bottom:14px}
+  .contact-card p{color:var(--muted);margin-bottom:16px}
+  .reply-list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:11px}
+  .reply-list li{display:flex;gap:12px;align-items:flex-start}
+  .reply-list svg{flex:none;margin-top:4px}
+  .copied{font-weight:700;color:var(--navy);margin-top:14px;min-height:1.6em}
+
+  footer{border-top:2px solid var(--line);color:var(--muted);padding:52px 0 calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+  .foot{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+  .foot nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px}
+  .foot nav a:hover{background:var(--chip)}
+  .foot-note{margin:26px auto 0;font-size:.98rem;max-width:52em}
+
+  @media (max-width:960px){
+    .price-grid,.remote-grid,.contact-card{grid-template-columns:1fr}
+    .checks{grid-template-columns:repeat(2,1fr)}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .remote-grid .kicker,.remote-grid h2,.remote-grid .lede{text-align:center;margin-left:auto}
+  }
+  @media (max-width:600px){
+    body{font-size:17.5px}
+    section{padding:56px 0}
+    .hero{padding:48px 0 60px}
+    .brand{font-size:1.55rem}
+    .nav nav a{padding:9px 10px;font-size:.98rem}
+    .checks,.svc-grid,.steps,.price-rows{grid-template-columns:1fr}
+    .price-card{padding:64px 26px 34px;border-radius:130px 130px 22px 22px}
+    .contact-card{padding:32px 24px}
+    .mock-card{border-radius:130px 130px 22px 22px}
+    .mock-body{padding:22px 22px 30px}
+    .mock-services{grid-template-columns:1fr}
+    .hero-ctas .btn{flex:1 1 100%}
+    summary{padding:20px}
+    details .answer{padding:0 20px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Northremote Co — home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 L15.5 12 L12 10 L8.5 12 Z" fill="#f2c063"/><path d="M12 22 L8.5 12 L12 14 L15.5 12 Z" fill="#FFF6E6"/></svg>
+      </span>
+      <span>Northremote Co<small>Websites for small businesses</small></span>
+    </a>
+    <div class="rule" aria-hidden="true"></div>
+    <nav aria-label="Site">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Websites for small businesses</p>
+        <h1>Built for the way customers search <span class="hl">now.</span></h1>
+        <p class="sub">Northremote Co builds websites for small businesses — and we build a demo of yours first, using your business&rsquo;s public information, before you pay a cent. You look it over, tell us what to change, and only pay if you want it live. No pressure, no long contract.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#how">See how it works</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="price-line"><strong>$497</strong> <span>to build</span> &nbsp;+&nbsp; <strong>$49/mo</strong> <span>hosting &amp; care · cancel anytime</span></p>
+        <ul class="trust">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo before you pay</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No long contract</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Honestly remote</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cancel anytime</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="mock-card" aria-label="Example of a small business homepage layout">
+          <div class="mock-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mock-url" id="mockUrl">yourbusiness.com</span>
+          </div>
+          <div class="mock-body">
+            <p class="mock-eyebrow" id="mockEyebrow">Roofing &amp; exterior services</p>
+            <p class="mock-name" id="mockName">Your Business Name</p>
+            <p class="mock-tag" id="mockTag">The work you do, the towns you serve, and how to reach you — clear in the first five seconds.</p>
+            <div class="mock-actions">
+              <span class="mock-call" id="mockCall">Call now</span>
+              <span class="mock-dir" id="mockDir">Get directions</span>
+            </div>
+            <div class="mock-services" id="mockServices">
+              <div>Roof replacement</div><div>Roof repair</div>
+              <div>Storm damage</div><div>Free estimates</div>
+            </div>
+            <div class="mock-meta">
+              <span id="mockMeta1">Open Mon–Sat</span>
+              <span id="mockMeta2">Serving your area</span>
+              <span>Reviews from Google</span>
+            </div>
+            <p class="mock-note">Example layout — your demo uses your real name, services, photos, and reviews.</p>
+          </div>
+        </div>
+        <p class="tabs-label" id="tabsLabel">What would your homepage show?</p>
+        <div class="type-tabs" role="group" aria-labelledby="tabsLabel">
+          <button type="button" data-type="trades" aria-pressed="true">Trades &amp; home services</button>
+          <button type="button" data-type="food" aria-pressed="false">Restaurant &amp; café</button>
+          <button type="button" data-type="venue" aria-pressed="false">Venue &amp; events</button>
+          <button type="button" data-type="shop" aria-pressed="false">Shop &amp; retail</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What customers check -->
+  <section aria-labelledby="check-h">
+    <div class="wrap">
+      <p class="kicker">Why it matters</p>
+      <h2 id="check-h">When someone needs you, they check five things first.</h2>
+      <p class="lede">Most customers find a small business on their phone. If they can&rsquo;t quickly confirm you&rsquo;re real, open, and easy to reach, they call the next name on the list.</p>
+      <div class="checks">
+        <div class="check">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#2f5d8a" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#2f5d8a" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h3>Can I find you?</h3>
+          <p>A website with your name, town, and services — so search results lead somewhere you control.</p>
+        </div>
+        <div class="check">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#2f5d8a" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+          <h3>Can I call you?</h3>
+          <p>A tap-to-call button on every page, so a customer on a phone is one tap from talking to you.</p>
+        </div>
+        <div class="check">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#2f5d8a" stroke-width="2.4"/><path d="M12 7v5l3.5 2" stroke="#2f5d8a" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h3>Are you open?</h3>
+          <p>Hours, service area, and what you offer — answered up front, not buried in a social media feed.</p>
+        </div>
+        <div class="check">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" stroke="#2f5d8a" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+          <h3>Can I trust you?</h3>
+          <p>Your real Google reviews and photos of your real work, shown where new customers will see them.</p>
+        </div>
+        <div class="check">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z" stroke="#2f5d8a" stroke-width="2.2"/><circle cx="12" cy="10" r="2.8" stroke="#2f5d8a" stroke-width="2.2"/></svg></div>
+          <h3>Where are you?</h3>
+          <p>Address and directions for walk-ins — or the towns you serve, if you go to the customer.</p>
+        </div>
+      </div>
+      <p class="checks-note">A Facebook page or a Google listing alone rarely answers all five. <strong>Your own website does</strong> — and it&rsquo;s yours, not rented from a platform that can change the rules.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <p class="kicker">Services</p>
+      <h2 id="svc-h">Everything a small business website needs. Nothing it doesn&rsquo;t.</h2>
+      <div class="svc-grid">
+        <div class="svc">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2" stroke="#FFF6E6" stroke-width="2.2"/><path d="M3 8.5h18M9 21h6" stroke="#FFF6E6" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <h3>A website built for your business</h3>
+          <p>Your name, services, photos, hours, and service area — designed around how your customers actually decide, and easy to read on a phone.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#FFF6E6" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+          <h3>Calls, directions &amp; bookings</h3>
+          <p>Tap-to-call buttons, directions, and links to whatever you already use for bookings or orders — so the site sends you customers, not homework.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" stroke="#FFF6E6" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+          <h3>Your real reviews, front and center</h3>
+          <p>We feature the Google reviews you&rsquo;ve already earned. We never invent reviews, ratings, or testimonials — what&rsquo;s on your site is what your customers actually said.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#FFF6E6" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#FFF6E6" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h3>Found on Google</h3>
+          <p>Clear page titles, your town and services listed clearly, and a site that loads fast — the basics that help nearby customers find you.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V6Z" stroke="#FFF6E6" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="#FFF6E6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Hosting &amp; care, handled</h3>
+          <p>We host the site, keep it secure and backed up, and make sure it stays online. You never have to log into anything or learn a website builder.</p>
+        </div>
+        <div class="svc">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z" stroke="#FFF6E6" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.5 6.5l3 3" stroke="#FFF6E6" stroke-width="2.2"/></svg></div>
+          <h3>Updates done for you</h3>
+          <p>New hours, new photos, a new service, a seasonal special — send us the change and we make it. Small updates are part of the monthly care plan.</p>
+        </div>
+      </div>
+      <p class="who"><strong>Who we build for:</strong> roofers, plumbers, electricians, landscapers, and other trades · restaurants, cafés, and food trucks · wedding and event venues · shops and salons · and other small businesses that live on phone calls, bookings, and walk-ins.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-h">Demo first. You decide after you&rsquo;ve seen it.</h2>
+      <p class="lede">Most web companies ask you to pay first and hope. We do it the other way around — because you should see exactly what you&rsquo;re buying before any money changes hands.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>We build your demo</h3>
+          <p>Using your business&rsquo;s public information — name, services, hours, photos, and Google reviews — we put together a working demo of your website.</p>
+          <span class="free">Free · no obligation</span>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>You look it over</h3>
+          <p>We send you a link. Open it on your phone, show it to family or staff, and tell us what&rsquo;s wrong, missing, or not your style.</p>
+          <span class="free">Free · no obligation</span>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>We polish &amp; launch</h3>
+          <p>If you like it, we make your corrections, add your best photos, and put the site live on your own domain name — registered in your name, owned by you.</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">4</div>
+          <h3>We keep it running</h3>
+          <p>Hosting, security, backups, and small updates are handled for $49/month. Need a change? Send it over and we take care of it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <p class="badge">One build price · one monthly price</p>
+      <h2 id="price-h">One price to build. One monthly price to care for it.</h2>
+      <p class="lede">No hourly billing, no surprise invoices, no long contract. The demo is free — you only pay when you approve the site and want it live.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-rows">
+            <div class="price-row">
+              <p class="amt">$497</p>
+              <p class="per">one-time build<br>paid when you approve launch</p>
+            </div>
+            <div class="price-row">
+              <p class="amt">$49<span style="font-size:1.4rem">/mo</span></p>
+              <p class="per">hosting &amp; care<br>cancel anytime</p>
+            </div>
+          </div>
+          <hr>
+          <ul class="includes">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo of your site before you pay anything</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom homepage, services, photos, hours &amp; service area</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap-to-call, directions, and booking or ordering links</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Your real Google reviews featured on the site</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Hosting, security, and backups included in the monthly plan</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Small updates — hours, photos, services — done for you</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#f2c063" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Your domain registered in your name — you own it</li>
+          </ul>
+        </div>
+        <div class="price-side">
+          <h3>The details</h3>
+          <p><strong>Nothing is due to see your demo.</strong> The $497 build fee is only due when you&rsquo;ve approved the site and asked us to launch it.</p>
+          <p><strong>No long contract.</strong> The $49/month care plan can be cancelled anytime. We&rsquo;d rather earn the renewal every month than lock you in.</p>
+          <p><strong>Your domain is yours.</strong> We help you register it in your business&rsquo;s name, so your web address belongs to you — not to us.</p>
+          <p><strong>Bigger changes are quoted first.</strong> Small updates are included. If you ever want something larger — online ordering, a new section — we&rsquo;ll give you a price before any work starts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honestly remote -->
+  <section aria-labelledby="remote-h">
+    <div class="wrap remote-grid">
+      <div>
+        <p class="kicker">Who we are</p>
+        <h2 id="remote-h">A remote studio — and we&rsquo;ll tell you that up front.</h2>
+        <p class="lede">Northremote Co is a small, remote web studio. We&rsquo;re not going to pretend we have an office down the street from you, because that wouldn&rsquo;t be true. We work with small businesses across the United States by phone and email.</p>
+        <p class="lede">Working remotely is exactly why the price is what it is: no office overhead, no sales team, no account managers. You deal with the people building your site.</p>
+      </div>
+      <ul class="remote-points">
+        <li>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>We say where we stand</h3><p>Remote studio, plain pricing, demo before payment. If something about how we work doesn&rsquo;t suit you, you&rsquo;ll know before you spend anything.</p></div>
+        </li>
+        <li>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Your information stays accurate</h3><p>Demos start from your public business details, and nothing goes live until you&rsquo;ve checked it. Wrong hours or an old phone number? We fix it before launch.</p></div>
+        </li>
+        <li>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>No invented proof</h3><p>We don&rsquo;t make up reviews, client lists, or results — on your site or on ours. What you see is what&rsquo;s real.</p></div>
+        </li>
+        <li>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Easy to reach, easy to leave</h3><p>Changes and questions go by email or phone. And if the monthly plan ever stops making sense for you, cancel it — no exit interview, no penalty.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2 id="faq-h">Asked by business owners like you</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Why did you build a demo before I asked?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Because &ldquo;trust us, it&rsquo;ll look great&rdquo; is how a lot of small businesses get burned. Building the demo first lets you judge the actual work — your name, your services, your reviews — before you spend a dollar. If you don&rsquo;t like it, you owe nothing and we part ways.</p>
+        </details>
+        <details>
+          <summary>What do I pay, and when?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Nothing to see the demo. If you approve it and want it live, the build is $497 one time. After launch, hosting and care are $49/month, and you can cancel that anytime. There&rsquo;s no long contract.</p>
+        </details>
+        <details>
+          <summary>Are you local to me?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">No — and we won&rsquo;t pretend otherwise. Northremote Co is a remote studio that works with small businesses across the United States by phone and email. That&rsquo;s how we keep the price at $497 instead of several thousand.</p>
+        </details>
+        <details>
+          <summary>Where did the information on my demo come from?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">From your business&rsquo;s public listings — the same name, services, hours, photos, and reviews a customer would find. Nothing goes live until you&rsquo;ve reviewed it and told us what to correct.</p>
+        </details>
+        <details>
+          <summary>What does the $49/month cover?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Hosting, security, backups, and keeping the site online — plus small updates done for you, like new hours, photos, services, or a seasonal special. You never have to log into a website builder.</p>
+        </details>
+        <details>
+          <summary>Who owns my domain name?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">You do. We help you register your domain in your business&rsquo;s name so your web address belongs to you. If you ever move on, your domain goes with you.</p>
+        </details>
+        <details>
+          <summary>I already have a Facebook page and a Google listing. Isn&rsquo;t that enough?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">They help, and you should keep them. But you don&rsquo;t control them — the platform sets the rules, and customers have to dig for your services, hours, and phone number. Your own website answers everything in one place, and it&rsquo;s an asset your business owns.</p>
+        </details>
+        <details>
+          <summary>What if I want changes after launch?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Send them over. Small updates are included in the monthly care plan. Anything bigger gets a plain price quoted before work starts, so there are no surprise invoices.</p>
+        </details>
+        <details>
+          <summary>What if I say no?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Then that&rsquo;s the end of it. The demo comes down, you owe nothing, and we won&rsquo;t keep chasing you. A &ldquo;no&rdquo; costs you nothing — that&rsquo;s the whole point of building first.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 id="contact-h">Got a demo from us? Just reply.</h2>
+      <div class="contact-card">
+        <div>
+          <h3>The fastest way to reach us</h3>
+          <p>If we emailed you a demo of your website, <strong>reply to that email</strong> — it comes straight to us, and it already has your demo link attached to the conversation.</p>
+          <p>Our public contact details are being finalized and will be posted here. In the meantime, that reply thread is the direct line — whether you want changes, want to launch, or want us to take the demo down.</p>
+        </div>
+        <div>
+          <h3>Helpful things to include</h3>
+          <ul class="reply-list">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Your business name and town</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>What to fix — hours, phone, services, photos</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Whether you&rsquo;d like to launch, keep looking, or pass</li>
+          </ul>
+          <button class="btn btn-primary" type="button" id="copyBtn">Copy this checklist</button>
+          <p class="copied" id="copiedMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" aria-label="Northremote Co — back to top">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 L15.5 12 L12 10 L8.5 12 Z" fill="#f2c063"/><path d="M12 22 L8.5 12 L12 14 L15.5 12 Z" fill="#FFF6E6"/></svg>
+        </span>
+        <span>Northremote Co<small>Websites for small businesses</small></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <p class="foot-note">Northremote Co is a remote web studio serving small businesses across the United States. $497 one-time build · $49/month hosting &amp; care · cancel anytime. © 2026 Northremote Co.</p>
+    <address class="foot-note" style="font-style:normal">Northremote Co, 194 Boncroft Drive, West Seneca, NY 14224<br><a href="mailto:hello@northremoteco.com">hello@northremoteco.com</a></address>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var examples = {
+    trades: {
+      url: "yourbusiness.com",
+      eyebrow: "Roofing & exterior services",
+      tag: "The work you do, the towns you serve, and how to reach you — clear in the first five seconds.",
+      call: "Call now", dir: "Get directions",
+      services: ["Roof replacement","Roof repair","Storm damage","Free estimates"],
+      meta1: "Open Mon–Sat", meta2: "Serving your area"
+    },
+    food: {
+      url: "yourbusiness.com",
+      eyebrow: "Restaurant & café",
+      tag: "Your menu, your hours, and your story — with ordering and directions one tap away.",
+      call: "Call to order", dir: "Get directions",
+      services: ["Full menu","Daily specials","Catering","Gift cards"],
+      meta1: "Open Tue–Sun", meta2: "Dine-in & takeout"
+    },
+    venue: {
+      url: "yourbusiness.com",
+      eyebrow: "Weddings & events",
+      tag: "Photos that sell the space, clear pricing, and an easy way to check your date.",
+      call: "Check your date", dir: "Get directions",
+      services: ["Weddings","Private parties","Photo gallery","Pricing & packages"],
+      meta1: "Tours by appointment", meta2: "Now booking"
+    },
+    shop: {
+      url: "yourbusiness.com",
+      eyebrow: "Shop & retail",
+      tag: "What you carry, when you're open, and why people drive across town for it.",
+      call: "Call the shop", dir: "Get directions",
+      services: ["What we carry","New arrivals","Services & repairs","Gift cards"],
+      meta1: "Open Mon–Sat", meta2: "Free parking"
+    }
+  };
+  var tabs = document.querySelectorAll(".type-tabs button");
+  function setType(key){
+    var ex = examples[key];
+    if(!ex) return;
+    document.getElementById("mockUrl").textContent = ex.url;
+    document.getElementById("mockEyebrow").textContent = ex.eyebrow;
+    document.getElementById("mockTag").textContent = ex.tag;
+    document.getElementById("mockCall").textContent = ex.call;
+    document.getElementById("mockDir").textContent = ex.dir;
+    document.getElementById("mockMeta1").textContent = ex.meta1;
+    document.getElementById("mockMeta2").textContent = ex.meta2;
+    var box = document.getElementById("mockServices");
+    box.innerHTML = "";
+    ex.services.forEach(function(s){
+      var d = document.createElement("div");
+      d.textContent = s;
+      box.appendChild(d);
+    });
+    tabs.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-type") === key ? "true" : "false");
+    });
+  }
+  tabs.forEach(function(b){
+    b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+  });
+
+  var copyBtn = document.getElementById("copyBtn");
+  var copiedMsg = document.getElementById("copiedMsg");
+  copyBtn.addEventListener("click", function(){
+    var text = "Hi Northremote Co,\n\nBusiness name and town: \nWhat to fix (hours, phone, services, photos): \nLaunch, keep looking, or pass: \n";
+    function done(){ copiedMsg.textContent = "Copied — paste it into your reply email."; }
+    function fail(){ copiedMsg.textContent = "Copy didn't work here — just include those three things in your reply."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? done() : fail(); }
+      catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
