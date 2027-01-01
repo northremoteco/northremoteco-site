@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://northremoteco.com/demo/daly-construction/">
 <meta property="og:image" content="https://northremoteco.com/demo/daly-construction/images/og-card-bone-brown.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../daly-construction/images/og-card-bone-brown.jpg">
+<link rel="icon" href="images/og-card-bone-brown.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"GeneralContractor","name":"Daly Construction","url":"https://northremoteco.com/demo/daly-construction/","logo":"https://northremoteco.com/demo/daly-construction/images/og-card-bone-brown.jpg","telephone":"+1-716-931-1204","email":"dandaly1114@gmail.com","founder":{"@type":"Person","name":"Dan Daly","jobTitle":"Owner"},"areaServed":{"@type":"City","name":"Elmira","address":{"@type":"PostalAddress","addressLocality":"Elmira","addressRegion":"NY","addressCountry":"US"}},"sameAs":["https://www.facebook.com/Dandaly77"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Kitchen Remodeling"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Porch, Deck and Stoop Rebuilds"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Outdoor Kitchens and Covered Patios"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Carpentry, Framing and Rot Repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Flooring Installation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pocket and Sliding Doors"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Window Trim and Replacement"}}]}
 </script>
@@ -124,14 +124,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 .lb-meta{text-align:center}
 .lb-caption{font-size:19px;color:var(--bone)}
 .lb-count{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#D8C6A3;margin-top:4px}
-@media(max-width:640px){.lb-btn{min-width:96px;padding:13px 14px}.proj-card img{height:260px}}
+/* Get a Quote form */
+#quote{scroll-margin-top:96px}
+.quote-form{max-width:760px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{margin-bottom:22px}
+.form-grid .field{margin-bottom:0}
+.field.full{grid-column:1/-1}
+.field label,.field legend{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--brown2);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;font-family:Barlow,sans-serif;font-size:19px;color:var(--ink);background:#F7EFDB;border:2px solid var(--brown2);padding:15px 16px;border-radius:0;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--brown2) 50%),linear-gradient(135deg,var(--brown2) 50%,transparent 50%);background-position:calc(100% - 24px) 55%,calc(100% - 16px) 55%;background-size:8px 8px;background-repeat:no-repeat;padding-right:48px}
+.field textarea{min-height:150px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--ink);outline-offset:1px;background:#FFF9EA}
+.field .hint{font-size:16px;color:var(--muted);margin-top:6px;text-transform:none;letter-spacing:0;font-weight:500}
+fieldset.field{border:none}
+.radio-row{display:flex;flex-wrap:wrap;gap:12px}
+.radio-row label{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:18px;font-weight:700;color:var(--ink);background:#F7EFDB;border:2px solid var(--brown2);padding:13px 18px;margin:0;cursor:pointer}
+.radio-row input{width:22px;height:22px;accent-color:var(--brown);flex:none;appearance:auto;padding:0;border:none;background:none}
+.form-error{display:none;border:3px solid #14100C;background:var(--bone);color:var(--ink);font-weight:700;font-size:18px;padding:16px 18px;margin-bottom:24px}
+.form-error.show{display:block}
+.form-confirm{display:none;background:var(--brown);color:var(--cream);padding:24px;margin-top:26px;font-size:19px}
+.form-confirm.show{display:block}
+.form-confirm b{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:24px;display:block;margin-bottom:8px;color:var(--bone)}
+.form-confirm a{color:var(--bone);font-weight:800}
+.quote-submit{border:none;cursor:pointer;font-family:Barlow,sans-serif;background:var(--brown);color:var(--cream);font-weight:800;font-size:20px;padding:18px 34px;width:100%;max-width:760px}
+.quote-submit:hover,.quote-submit:focus-visible{background:#14100C;color:var(--bone)}
+@media(max-width:640px){.lb-btn{min-width:96px;padding:13px 14px}.proj-card img{height:260px}.form-grid{grid-template-columns:1fr}.field input,.field select,.field textarea{font-size:18px;padding:16px}}
 @media(max-width:820px){nav{display:none}.about{grid-template-columns:1fr}.stickybar{display:grid}body{padding-bottom:62px}section{padding:52px 0}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top"><img class="mark" src="../daly-construction/images/business-card-vibrant.jpg" alt="Daly Construction hammer logo"><span style="letter-spacing:0;text-transform:none"><b>DALY CONSTRUCTION</b><span>Elmira, NY</span></span></a>
+    <a class="brand" href="#top"><img class="mark" src="images/business-card-vibrant.jpg" alt="Daly Construction hammer logo"><span style="letter-spacing:0;text-transform:none"><b>DALY CONSTRUCTION</b><span>Elmira, NY</span></span></a>
     <nav><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
     <a class="callbtn" href="tel:+17169311204">Call (716) 931-1204</a>
   </div>
@@ -144,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
     <p>Kitchen and bathroom remodeling, roofing, porches and decks, flooring, concrete, framing and rot repair. Serving Elmira and the surrounding area.</p>
     <div class="cta">
       <a class="btn btn-bone" href="tel:+17169311204">Call (716) 931-1204</a>
-      <a class="btn btn-ghost" href="#contact">Get a quote</a>
+      <a class="btn btn-ghost" href="#quote">Get a quote</a>
     </div>
     <div class="trust">
       <div><b>Licensed &amp; Insured</b><span>Covered on every job</span></div>
@@ -177,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
     <h2>Recent projects</h2>
     <p class="lede">Tap a project for before, during, and after photos.</p>
     <div class="proj-grid">
-      <a class="proj-card" href="../daly-construction/images/kitchen.jpg" data-gallery="kitchen-remodel" aria-haspopup="dialog"><img src="../daly-construction/images/kitchen.jpg" alt="Finished kitchen remodel with white and gray cabinets, marble-look counters, and stainless appliances" loading="lazy"><div class="pc-body"><h4>Kitchen Remodel</h4><p>New cabinets, counters, sink, appliances and flooring.</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+      <a class="proj-card" href="images/kitchen.jpg" data-gallery="kitchen-remodel" aria-haspopup="dialog"><img src="images/kitchen.jpg" alt="Finished kitchen remodel with white and gray cabinets, marble-look counters, and stainless appliances" loading="lazy"><div class="pc-body"><h4>Kitchen Remodel</h4><p>New cabinets, counters, sink, appliances and flooring.</p><p class="tap">Tap to see before, during, and after →</p></div></a>
     </div>
   </div>
 </section>
@@ -193,17 +218,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
       <h3>Elmira</h3>
       
       <div class="proj-grid">
-<a class="proj-card" href="../daly-construction/images/elmira/roof-chimney-4-after-cap.jpg" data-gallery="roof-chimney" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/roof-chimney-4-after-cap.jpg" alt="Roof &amp; Brick Chimney Repair, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Roof &amp; Brick Chimney Repair</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/porch-2-during-build.jpg" data-gallery="covered-porch" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/porch-2-during-build.jpg" alt="Covered Porch &amp; Pergola Build, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Covered Porch &amp; Pergola Build</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/flooring-3-after.jpg" data-gallery="flooring" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/flooring-3-after.jpg" alt="Flooring Install, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Flooring Install</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/brick-4-after.jpg" data-gallery="brick-exterior" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/brick-4-after.jpg" alt="Brick Exterior &amp; Steps Rebuild, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Brick Exterior &amp; Steps Rebuild</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/paver-5-after.jpg" data-gallery="paver-patio" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/paver-5-after.jpg" alt="Paver Patio &amp; Walkway, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Paver Patio &amp; Walkway</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/deck-3-after-surface.jpg" data-gallery="composite-deck" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/deck-3-after-surface.jpg" alt="Composite Deck &amp; Stairs, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Composite Deck &amp; Stairs</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/roof-4-after.jpg" data-gallery="roof-replacement" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/roof-4-after.jpg" alt="Full Roof Tear-Off &amp; Re-Shingle, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Full Roof Tear-Off &amp; Re-Shingle</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/bathroom-2-after-tub.jpg" data-gallery="bathroom" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/bathroom-2-after-tub.jpg" alt="Bathroom Remodel, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Bathroom Remodel</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/concrete-floor-5-after.jpg" data-gallery="concrete-floor" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/concrete-floor-5-after.jpg" alt="Interior Concrete Floor Pour, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Interior Concrete Floor Pour</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/slab-5-after.jpg" data-gallery="concrete-patio" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/slab-5-after.jpg" alt="Concrete Patio Slab, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Concrete Patio Slab</h4><p>5 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
-<a class="proj-card" href="../daly-construction/images/elmira/door-4-after.jpg" data-gallery="door-siding" aria-haspopup="dialog"><img src="../daly-construction/images/elmira/door-4-after.jpg" alt="Door Install &amp; Siding Repair, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Door Install &amp; Siding Repair</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/roof-chimney-4-after-cap.jpg" data-gallery="roof-chimney" aria-haspopup="dialog"><img src="images/elmira/roof-chimney-4-after-cap.jpg" alt="Roof &amp; Brick Chimney Repair, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Roof &amp; Brick Chimney Repair</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/porch-2-during-build.jpg" data-gallery="covered-porch" aria-haspopup="dialog"><img src="images/elmira/porch-2-during-build.jpg" alt="Covered Porch &amp; Pergola Build, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Covered Porch &amp; Pergola Build</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/flooring-3-after.jpg" data-gallery="flooring" aria-haspopup="dialog"><img src="images/elmira/flooring-3-after.jpg" alt="Flooring Install, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Flooring Install</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/brick-4-after.jpg" data-gallery="brick-exterior" aria-haspopup="dialog"><img src="images/elmira/brick-4-after.jpg" alt="Brick Exterior &amp; Steps Rebuild, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Brick Exterior &amp; Steps Rebuild</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/paver-5-after.jpg" data-gallery="paver-patio" aria-haspopup="dialog"><img src="images/elmira/paver-5-after.jpg" alt="Paver Patio &amp; Walkway, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Paver Patio &amp; Walkway</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/deck-3-after-surface.jpg" data-gallery="composite-deck" aria-haspopup="dialog"><img src="images/elmira/deck-3-after-surface.jpg" alt="Composite Deck &amp; Stairs, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Composite Deck &amp; Stairs</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/roof-4-after.jpg" data-gallery="roof-replacement" aria-haspopup="dialog"><img src="images/elmira/roof-4-after.jpg" alt="Full Roof Tear-Off &amp; Re-Shingle, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Full Roof Tear-Off &amp; Re-Shingle</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/bathroom-2-after-tub.jpg" data-gallery="bathroom" aria-haspopup="dialog"><img src="images/elmira/bathroom-2-after-tub.jpg" alt="Bathroom Remodel, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Bathroom Remodel</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/concrete-floor-5-after.jpg" data-gallery="concrete-floor" aria-haspopup="dialog"><img src="images/elmira/concrete-floor-5-after.jpg" alt="Interior Concrete Floor Pour, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Interior Concrete Floor Pour</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/slab-5-after.jpg" data-gallery="concrete-patio" aria-haspopup="dialog"><img src="images/elmira/slab-5-after.jpg" alt="Concrete Patio Slab, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Concrete Patio Slab</h4><p>5 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
+<a class="proj-card" href="images/elmira/door-4-after.jpg" data-gallery="door-siding" aria-haspopup="dialog"><img src="images/elmira/door-4-after.jpg" alt="Door Install &amp; Siding Repair, finished work by Daly Construction" loading="lazy"><div class="pc-body"><h4>Door Install &amp; Siding Repair</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></div></a>
       </div>
     </div>
 
@@ -238,7 +263,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
       <p>Decades of residential construction in Louisiana, Buffalo, Lewiston, and on Long Island.</p>
       <p>Licensed and insured. Site visit and written price before work begins.</p>
     </div>
-    <figure><img src="../daly-construction/images/business-card-vibrant.jpg" alt="Daly Construction business card: Dan Daly, Licensed and Insured, phone and email" style="height:auto"><figcaption><b>Dan Daly · Licensed &amp; Insured</b>(716) 931-1204 · dandaly1114@gmail.com · Elmira, NY</figcaption></figure>
+    <figure><img src="images/business-card-vibrant.jpg" alt="Daly Construction business card: Dan Daly, Licensed and Insured, phone and email" style="height:auto"><figcaption><b>Dan Daly · Licensed &amp; Insured</b>(716) 931-1204 · dandaly1114@gmail.com · Elmira, NY</figcaption></figure>
   </div>
 </section>
 
@@ -267,6 +292,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
   </div>
 </section>
 
+<section id="quote">
+  <div class="wrap">
+    <p class="kicker">Get a Quote</p>
+    <h2>Request a quote</h2>
+    <p class="lede">Tell Dan about the job. Site visit and written price before work begins.</p>
+    <form class="quote-form" id="quote-form" novalidate>
+      <div class="form-error" id="quote-error" role="alert" tabindex="-1"></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="q-name">Your name *</label>
+          <input id="q-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="q-phone">Phone</label>
+          <input id="q-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="q-email">Email</label>
+          <input id="q-email" name="email" type="email" autocomplete="email">
+          <p class="hint">Phone or email required.</p>
+        </div>
+        <div class="field">
+          <label for="q-town">Town / address area</label>
+          <input id="q-town" name="town" type="text" autocomplete="address-level2" placeholder="Elmira, NY">
+        </div>
+        <div class="field full">
+          <label for="q-job">Type of job</label>
+          <select id="q-job" name="job">
+            <option value="">Select a job type</option>
+            <option>Kitchen remodeling</option>
+            <option>Bathroom remodeling</option>
+            <option>Roofing</option>
+            <option>Porch / deck</option>
+            <option>Flooring</option>
+            <option>Concrete</option>
+            <option>Carpentry / rot repair</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="q-details">Project details</label>
+          <textarea id="q-details" name="details" placeholder="What needs to be done, size of the space, and your timing."></textarea>
+        </div>
+        <fieldset class="field full">
+          <legend>Preferred contact</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="preferred" value="Phone call" checked> Phone call</label>
+            <label><input type="radio" name="preferred" value="Text"> Text</label>
+            <label><input type="radio" name="preferred" value="Email"> Email</label>
+          </div>
+        </fieldset>
+      </div>
+      <button class="quote-submit" type="submit" style="margin-top:26px">Send quote request</button>
+      <div class="form-confirm" id="quote-confirm" role="status" tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <p class="kicker">Get a Quote</p>
@@ -290,7 +373,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 
 <div class="stickybar">
   <a class="c" href="tel:+17169311204">Call now</a>
-  <a class="q" href="#contact">Get a quote</a>
+  <a class="q" href="#quote">Get a quote</a>
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
@@ -303,7 +386,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
   </div>
 </div>
 <script>
-var GALLERIES={"kitchen-remodel": {"title": "Kitchen Remodel", "photos": [{"src": "../daly-construction/images/kitchen.jpg", "label": "After", "caption": "New cabinets, counters, sink, appliances and flooring"}]}, "roof-chimney": {"title": "Roof & Brick Chimney Repair", "photos": [{"src": "../daly-construction/images/elmira/roof-chimney-1-before-brick.jpg", "label": "Before", "caption": "Weathered brick chimney before repair"}, {"src": "../daly-construction/images/elmira/roof-chimney-2-during-roof.jpg", "label": "During", "caption": "Roof and chimney work underway"}, {"src": "../daly-construction/images/elmira/roof-chimney-3-after-chimney.jpg", "label": "After", "caption": "Rebuilt chimney and new flashing"}, {"src": "../daly-construction/images/elmira/roof-chimney-4-after-cap.jpg", "label": "After", "caption": "Finished chimney with cap"}]}, "covered-porch": {"title": "Covered Porch & Pergola Build", "photos": [{"src": "../daly-construction/images/elmira/porch-1-during-pergola.jpg", "label": "During", "caption": "Pergola beams going up"}, {"src": "../daly-construction/images/elmira/porch-2-during-build.jpg", "label": "During", "caption": "Covered porch framing and roof"}, {"src": "../daly-construction/images/elmira/porch-3-during-ceiling.jpg", "label": "During", "caption": "Porch ceiling and posts taking shape"}]}, "flooring": {"title": "Flooring Install", "photos": [{"src": "../daly-construction/images/elmira/flooring-1-during.jpg", "label": "During", "caption": "New plank flooring going down"}, {"src": "../daly-construction/images/elmira/flooring-2-during-doorway.jpg", "label": "During", "caption": "Flooring carried through the doorway"}, {"src": "../daly-construction/images/elmira/flooring-3-after.jpg", "label": "After", "caption": "Finished wood-look floor"}]}, "brick-exterior": {"title": "Brick Exterior & Steps Rebuild", "photos": [{"src": "../daly-construction/images/elmira/brick-2-during.jpg", "label": "During", "caption": "New brick going up over mesh"}, {"src": "../daly-construction/images/elmira/brick-3-after-steps.jpg", "label": "After", "caption": "Rebuilt brick steps with railing"}, {"src": "../daly-construction/images/elmira/brick-4-after.jpg", "label": "After", "caption": "Finished brick lower exterior"}]}, "paver-patio": {"title": "Paver Patio & Walkway", "photos": [{"src": "../daly-construction/images/elmira/paver-1-before.jpg", "label": "Before", "caption": "Old broken patio surface"}, {"src": "../daly-construction/images/elmira/paver-3-during-laying.jpg", "label": "During", "caption": "Pavers being laid"}, {"src": "../daly-construction/images/elmira/paver-4-after-walkway.jpg", "label": "After", "caption": "Finished paver walkway"}, {"src": "../daly-construction/images/elmira/paver-5-after.jpg", "label": "After", "caption": "Finished paver patio"}]}, "composite-deck": {"title": "Composite Deck & Stairs", "photos": [{"src": "../daly-construction/images/elmira/deck-1-during-framing.jpg", "label": "During", "caption": "Deck framing underway"}, {"src": "../daly-construction/images/elmira/deck-2-during-stairs.jpg", "label": "During", "caption": "Stair framing in place"}, {"src": "../daly-construction/images/elmira/deck-3-after-surface.jpg", "label": "After", "caption": "Finished composite deck surface"}]}, "roof-replacement": {"title": "Full Roof Tear-Off & Re-Shingle", "photos": [{"src": "../daly-construction/images/elmira/roof-1-before-tearoff.jpg", "label": "Before", "caption": "Old roof being torn off"}, {"src": "../daly-construction/images/elmira/roof-2-during.jpg", "label": "During", "caption": "New shingles and ridge going on"}, {"src": "../daly-construction/images/elmira/roof-3-after-side.jpg", "label": "After", "caption": "Finished roof, side view"}, {"src": "../daly-construction/images/elmira/roof-4-after.jpg", "label": "After", "caption": "Completed new roof"}]}, "bathroom": {"title": "Bathroom Remodel", "photos": [{"src": "../daly-construction/images/elmira/bathroom-2-after-tub.jpg", "label": "After", "caption": "Clawfoot tub on the new floor"}, {"src": "../daly-construction/images/elmira/bathroom-3-after-floor.jpg", "label": "After", "caption": "Finished tub and flooring"}, {"src": "../daly-construction/images/elmira/bathroom-4-after-vanity.jpg", "label": "After", "caption": "New vanity, toilet and flooring"}]}, "concrete-floor": {"title": "Interior Concrete Floor Pour", "photos": [{"src": "../daly-construction/images/elmira/concrete-floor-1-before.jpg", "label": "Before", "caption": "Room prepared for the new floor"}, {"src": "../daly-construction/images/elmira/concrete-floor-2-during-pour.jpg", "label": "During", "caption": "Concrete being placed and leveled"}, {"src": "../daly-construction/images/elmira/concrete-floor-4-during-finish.jpg", "label": "During", "caption": "Smoothing the finish"}, {"src": "../daly-construction/images/elmira/concrete-floor-5-after.jpg", "label": "After", "caption": "Finished smooth concrete floor"}]}, "concrete-patio": {"title": "Concrete Patio Slab", "photos": [{"src": "../daly-construction/images/elmira/slab-1-before.jpg", "label": "Before", "caption": "Patio area before excavation"}, {"src": "../daly-construction/images/elmira/slab-2-during-forms.jpg", "label": "During", "caption": "Forms set for the slab"}, {"src": "../daly-construction/images/elmira/slab-3-during-gravel.jpg", "label": "During", "caption": "Gravel base in place"}, {"src": "../daly-construction/images/elmira/slab-4-during-pour.jpg", "label": "During", "caption": "Concrete being screeded level"}, {"src": "../daly-construction/images/elmira/slab-5-after.jpg", "label": "After", "caption": "Finished concrete patio slab"}]}, "door-siding": {"title": "Door Install & Siding Repair", "photos": [{"src": "../daly-construction/images/elmira/door-1-during-siding.jpg", "label": "During", "caption": "Siding repair underway"}, {"src": "../daly-construction/images/elmira/door-3-during-install.jpg", "label": "During", "caption": "New door being installed"}, {"src": "../daly-construction/images/elmira/door-4-after.jpg", "label": "After", "caption": "Finished door and repaired siding"}, {"src": "../daly-construction/images/elmira/door-5-after-interior.jpg", "label": "After", "caption": "New door from inside"}]}};
+var GALLERIES={"kitchen-remodel": {"title": "Kitchen Remodel", "photos": [{"src": "images/kitchen.jpg", "label": "After", "caption": "New cabinets, counters, sink, appliances and flooring"}]}, "roof-chimney": {"title": "Roof & Brick Chimney Repair", "photos": [{"src": "images/elmira/roof-chimney-1-before-brick.jpg", "label": "Before", "caption": "Weathered brick chimney before repair"}, {"src": "images/elmira/roof-chimney-2-during-roof.jpg", "label": "During", "caption": "Roof and chimney work underway"}, {"src": "images/elmira/roof-chimney-3-after-chimney.jpg", "label": "After", "caption": "Rebuilt chimney and new flashing"}, {"src": "images/elmira/roof-chimney-4-after-cap.jpg", "label": "After", "caption": "Finished chimney with cap"}]}, "covered-porch": {"title": "Covered Porch & Pergola Build", "photos": [{"src": "images/elmira/porch-1-during-pergola.jpg", "label": "During", "caption": "Pergola beams going up"}, {"src": "images/elmira/porch-2-during-build.jpg", "label": "During", "caption": "Covered porch framing and roof"}, {"src": "images/elmira/porch-3-during-ceiling.jpg", "label": "During", "caption": "Porch ceiling and posts taking shape"}]}, "flooring": {"title": "Flooring Install", "photos": [{"src": "images/elmira/flooring-1-during.jpg", "label": "During", "caption": "New plank flooring going down"}, {"src": "images/elmira/flooring-2-during-doorway.jpg", "label": "During", "caption": "Flooring carried through the doorway"}, {"src": "images/elmira/flooring-3-after.jpg", "label": "After", "caption": "Finished wood-look floor"}]}, "brick-exterior": {"title": "Brick Exterior & Steps Rebuild", "photos": [{"src": "images/elmira/brick-2-during.jpg", "label": "During", "caption": "New brick going up over mesh"}, {"src": "images/elmira/brick-3-after-steps.jpg", "label": "After", "caption": "Rebuilt brick steps with railing"}, {"src": "images/elmira/brick-4-after.jpg", "label": "After", "caption": "Finished brick lower exterior"}]}, "paver-patio": {"title": "Paver Patio & Walkway", "photos": [{"src": "images/elmira/paver-1-before.jpg", "label": "Before", "caption": "Old broken patio surface"}, {"src": "images/elmira/paver-3-during-laying.jpg", "label": "During", "caption": "Pavers being laid"}, {"src": "images/elmira/paver-4-after-walkway.jpg", "label": "After", "caption": "Finished paver walkway"}, {"src": "images/elmira/paver-5-after.jpg", "label": "After", "caption": "Finished paver patio"}]}, "composite-deck": {"title": "Composite Deck & Stairs", "photos": [{"src": "images/elmira/deck-1-during-framing.jpg", "label": "During", "caption": "Deck framing underway"}, {"src": "images/elmira/deck-2-during-stairs.jpg", "label": "During", "caption": "Stair framing in place"}, {"src": "images/elmira/deck-3-after-surface.jpg", "label": "After", "caption": "Finished composite deck surface"}]}, "roof-replacement": {"title": "Full Roof Tear-Off & Re-Shingle", "photos": [{"src": "images/elmira/roof-1-before-tearoff.jpg", "label": "Before", "caption": "Old roof being torn off"}, {"src": "images/elmira/roof-2-during.jpg", "label": "During", "caption": "New shingles and ridge going on"}, {"src": "images/elmira/roof-3-after-side.jpg", "label": "After", "caption": "Finished roof, side view"}, {"src": "images/elmira/roof-4-after.jpg", "label": "After", "caption": "Completed new roof"}]}, "bathroom": {"title": "Bathroom Remodel", "photos": [{"src": "images/elmira/bathroom-2-after-tub.jpg", "label": "After", "caption": "Clawfoot tub on the new floor"}, {"src": "images/elmira/bathroom-3-after-floor.jpg", "label": "After", "caption": "Finished tub and flooring"}, {"src": "images/elmira/bathroom-4-after-vanity.jpg", "label": "After", "caption": "New vanity, toilet and flooring"}]}, "concrete-floor": {"title": "Interior Concrete Floor Pour", "photos": [{"src": "images/elmira/concrete-floor-1-before.jpg", "label": "Before", "caption": "Room prepared for the new floor"}, {"src": "images/elmira/concrete-floor-2-during-pour.jpg", "label": "During", "caption": "Concrete being placed and leveled"}, {"src": "images/elmira/concrete-floor-4-during-finish.jpg", "label": "During", "caption": "Smoothing the finish"}, {"src": "images/elmira/concrete-floor-5-after.jpg", "label": "After", "caption": "Finished smooth concrete floor"}]}, "concrete-patio": {"title": "Concrete Patio Slab", "photos": [{"src": "images/elmira/slab-1-before.jpg", "label": "Before", "caption": "Patio area before excavation"}, {"src": "images/elmira/slab-2-during-forms.jpg", "label": "During", "caption": "Forms set for the slab"}, {"src": "images/elmira/slab-3-during-gravel.jpg", "label": "During", "caption": "Gravel base in place"}, {"src": "images/elmira/slab-4-during-pour.jpg", "label": "During", "caption": "Concrete being screeded level"}, {"src": "images/elmira/slab-5-after.jpg", "label": "After", "caption": "Finished concrete patio slab"}]}, "door-siding": {"title": "Door Install & Siding Repair", "photos": [{"src": "images/elmira/door-1-during-siding.jpg", "label": "During", "caption": "Siding repair underway"}, {"src": "images/elmira/door-3-during-install.jpg", "label": "During", "caption": "New door being installed"}, {"src": "images/elmira/door-4-after.jpg", "label": "After", "caption": "Finished door and repaired siding"}, {"src": "images/elmira/door-5-after-interior.jpg", "label": "After", "caption": "New door from inside"}]}};
 var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lb-img'),lbTitle=document.getElementById('lb-title'),lbLabel=document.getElementById('lb-label'),lbCaption=document.getElementById('lb-caption'),lbCount=document.getElementById('lb-count');
 var current=null,index=0,lastFocus=null,touchX=null;
 function render(){var p=current.photos[index];lbImg.src=p.src;lbImg.alt=current.title+', '+p.label+': '+p.caption;lbLabel.textContent=p.label;lbCaption.textContent=p.caption;lbCount.textContent=(index+1)+' of '+current.photos.length;}
@@ -319,6 +402,49 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
 var stage=document.getElementById('lb-stage');
 stage.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
 stage.addEventListener('touchend',function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)step(dx<0?1:-1);touchX=null;},{passive:true});
+
+/* Get a Quote form: composes an email to Dan, no backend needed */
+var quoteForm=document.getElementById('quote-form');
+if(quoteForm){
+  quoteForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=function(id){return document.getElementById(id).value.trim();};
+    var name=val('q-name'),phone=val('q-phone'),email=val('q-email'),town=val('q-town'),job=val('q-job'),details=val('q-details');
+    var preferredEl=quoteForm.querySelector('input[name="preferred"]:checked');
+    var preferred=preferredEl?preferredEl.value:'Phone call';
+    var errorBox=document.getElementById('quote-error');
+    var confirmBox=document.getElementById('quote-confirm');
+    var problems=[];
+    if(!name)problems.push('your name');
+    if(!phone&&!email)problems.push('a phone number or an email address');
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))problems.push('a valid email address');
+    if(problems.length){
+      errorBox.textContent='Please add '+problems.join(' and ')+' so Dan can reply.';
+      errorBox.classList.add('show');
+      confirmBox.classList.remove('show');
+      errorBox.focus();
+      return;
+    }
+    errorBox.classList.remove('show');
+    var subject='Quote request - '+name;
+    var lines=[
+      'Name: '+name,
+      'Phone: '+(phone||'Not provided'),
+      'Email: '+(email||'Not provided'),
+      'Town / address area: '+(town||'Not provided'),
+      'Type of job: '+(job||'Not selected'),
+      'Preferred contact: '+preferred,
+      '',
+      'Project details:',
+      details||'Not provided'
+    ];
+    var mailto='mailto:dandaly1114@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+    confirmBox.innerHTML='<b>Almost done</b>Your email app should open with your quote request addressed to Dan at dandaly1114@gmail.com. Press Send in your email app to send it. If it did not open, <a href="'+mailto+'">tap here to open the email</a>, or call Dan at (716) 931-1204.';
+    confirmBox.classList.add('show');
+    confirmBox.focus();
+    window.location.href=mailto;
+  });
+}
 </script>
 </body>
 </html>
