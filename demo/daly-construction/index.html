@@ -97,6 +97,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 .stickybar a{text-align:center;padding:18px 10px;font-weight:800;font-size:18px;text-decoration:none}
 .stickybar .c{background:var(--bone);color:#14100C}
 .stickybar .q{background:var(--brown);color:var(--cream)}
+
+/* Elmira project galleries */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:26px}
+.proj-card{background:#F7EFDB;border:1px solid var(--line);border-top:5px solid #14100C;padding:0;text-align:left;cursor:pointer;font-family:Barlow,sans-serif;width:100%}
+.proj-card img{width:100%;height:300px;object-fit:cover}
+.proj-card .pc-body{padding:18px}
+.proj-card h4{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:24px;color:var(--ink);margin-bottom:6px}
+.proj-card p{color:var(--muted);font-size:17px;margin:0}
+.proj-card .tap{color:var(--brown2);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px;margin-top:12px}
+.proj-card:hover,.proj-card:focus-visible{outline:3px solid var(--brown2);outline-offset:2px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,16,12,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;color:var(--bone)}
+.lightbox.open{display:flex}
+.lb-top{width:min(920px,100%);display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.lb-title{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(22px,4vw,34px);letter-spacing:.02em}
+.lb-close{background:var(--bone);color:#14100C;border:none;font-size:28px;line-height:1;width:52px;height:52px;cursor:pointer;font-weight:800}
+.lb-stage{width:min(920px,100%);position:relative;touch-action:pan-y}
+.lb-stage img{width:100%;max-height:68vh;object-fit:contain;background:#14100C;border:2px solid var(--bone)}
+.lb-label{position:absolute;top:14px;left:14px;background:var(--bone);color:#14100C;font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:14px;padding:8px 14px}
+.lb-nav{display:flex;align-items:center;justify-content:space-between;width:min(920px,100%);margin-top:14px;gap:14px}
+.lb-btn{background:var(--brown2);color:var(--bone);border:2px solid var(--bone);font-family:Barlow,sans-serif;font-weight:800;font-size:18px;padding:14px 22px;cursor:pointer;min-width:118px}
+.lb-btn:hover,.lb-btn:focus-visible,.lb-close:focus-visible{background:var(--bone);color:#14100C}
+.lb-meta{text-align:center}
+.lb-caption{font-size:19px;color:var(--bone)}
+.lb-count{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#D8C6A3;margin-top:4px}
+@media(max-width:640px){.lb-btn{min-width:96px;padding:13px 14px}.proj-card img{height:260px}}
 @media(max-width:820px){nav{display:none}.about{grid-template-columns:1fr}.stickybar{display:grid}body{padding-bottom:62px}section{padding:52px 0}}
 </style>
 </head>
@@ -163,8 +188,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
     <div class="place">
       <p class="tag">Current Base · 1 Year</p>
       <h3>Elmira Work</h3>
-      <p>Dan moved to Elmira a year ago and Daly Construction is based here now, serving Elmira homeowners and small businesses. His Elmira job photos are being added to this section — check back soon, or call to talk about your project and see recent local work.</p>
-      <div class="note"><b>Elmira project photos coming soon.</b> Danny's Elmira job photos will be added here. In the meantime, the portfolio below shows the same kind of work from his years in Louisiana, Long Island, and Buffalo.</div>
+      <p>Dan moved to Elmira a year ago and Daly Construction is based here now, serving Elmira homeowners and small businesses. These are his real Elmira-area jobs — tap any project to see it before, during, and after, in order.</p>
+      <div class="proj-grid">
+<button type="button" class="proj-card" data-gallery="roof-chimney" aria-haspopup="dialog"><img src="images/elmira/roof-chimney-4-after-cap.jpg" alt="Roof &amp; Brick Chimney Repair — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Roof &amp; Brick Chimney Repair</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="covered-porch" aria-haspopup="dialog"><img src="images/elmira/porch-2-during-build.jpg" alt="Covered Porch &amp; Pergola Build — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Covered Porch &amp; Pergola Build</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="flooring" aria-haspopup="dialog"><img src="images/elmira/flooring-3-after.jpg" alt="Flooring Install — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Flooring Install</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="brick-exterior" aria-haspopup="dialog"><img src="images/elmira/brick-4-after.jpg" alt="Brick Exterior &amp; Steps Rebuild — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Brick Exterior &amp; Steps Rebuild</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="paver-patio" aria-haspopup="dialog"><img src="images/elmira/paver-5-after.jpg" alt="Paver Patio &amp; Walkway — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Paver Patio &amp; Walkway</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="composite-deck" aria-haspopup="dialog"><img src="images/elmira/deck-3-after-surface.jpg" alt="Composite Deck &amp; Stairs — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Composite Deck &amp; Stairs</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="roof-replacement" aria-haspopup="dialog"><img src="images/elmira/roof-4-after.jpg" alt="Full Roof Tear-Off &amp; Re-Shingle — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Full Roof Tear-Off &amp; Re-Shingle</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="bathroom" aria-haspopup="dialog"><img src="images/elmira/bathroom-2-after-tub.jpg" alt="Bathroom Remodel — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Bathroom Remodel</h4><p>3 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="concrete-floor" aria-haspopup="dialog"><img src="images/elmira/concrete-floor-5-after.jpg" alt="Interior Concrete Floor Pour — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Interior Concrete Floor Pour</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="concrete-patio" aria-haspopup="dialog"><img src="images/elmira/slab-5-after.jpg" alt="Concrete Patio Slab — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Concrete Patio Slab</h4><p>5 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+<button type="button" class="proj-card" data-gallery="door-siding" aria-haspopup="dialog"><img src="images/elmira/door-4-after.jpg" alt="Door Install &amp; Siding Repair — finished work by Daly Construction" loading="lazy"><span class="pc-body" style="display:block"><h4>Door Install &amp; Siding Repair</h4><p>4 photos · before, during, and after</p><p class="tap">Tap to see before, during, and after →</p></span></button>
+      </div>
     </div>
 
     <div class="place">
@@ -252,5 +289,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
   <a class="c" href="tel:+17169311204">Call now</a>
   <a class="q" href="#contact">Get a quote</a>
 </div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-top"><div class="lb-title" id="lb-title"></div><button type="button" class="lb-close" id="lb-close" aria-label="Close gallery">×</button></div>
+  <div class="lb-stage" id="lb-stage"><span class="lb-label" id="lb-label"></span><img id="lb-img" alt=""></div>
+  <div class="lb-nav">
+    <button type="button" class="lb-btn" id="lb-prev">← Prev</button>
+    <div class="lb-meta"><div class="lb-caption" id="lb-caption"></div><div class="lb-count" id="lb-count"></div></div>
+    <button type="button" class="lb-btn" id="lb-next">Next →</button>
+  </div>
+</div>
+<script>
+var GALLERIES={"roof-chimney": {"title": "Roof & Brick Chimney Repair", "photos": [{"src": "images/elmira/roof-chimney-1-before-brick.jpg", "label": "Before", "caption": "Weathered brick chimney before repair"}, {"src": "images/elmira/roof-chimney-2-during-roof.jpg", "label": "During", "caption": "Roof and chimney work underway"}, {"src": "images/elmira/roof-chimney-3-after-chimney.jpg", "label": "After", "caption": "Rebuilt chimney and new flashing"}, {"src": "images/elmira/roof-chimney-4-after-cap.jpg", "label": "After", "caption": "Finished chimney with cap"}]}, "covered-porch": {"title": "Covered Porch & Pergola Build", "photos": [{"src": "images/elmira/porch-1-during-pergola.jpg", "label": "During", "caption": "Pergola beams going up"}, {"src": "images/elmira/porch-2-during-build.jpg", "label": "During", "caption": "Covered porch framing and roof"}, {"src": "images/elmira/porch-3-during-ceiling.jpg", "label": "During", "caption": "Porch ceiling and posts taking shape"}]}, "flooring": {"title": "Flooring Install", "photos": [{"src": "images/elmira/flooring-1-during.jpg", "label": "During", "caption": "New plank flooring going down"}, {"src": "images/elmira/flooring-2-during-doorway.jpg", "label": "During", "caption": "Flooring carried through the doorway"}, {"src": "images/elmira/flooring-3-after.jpg", "label": "After", "caption": "Finished wood-look floor"}]}, "brick-exterior": {"title": "Brick Exterior & Steps Rebuild", "photos": [{"src": "images/elmira/brick-2-during.jpg", "label": "During", "caption": "New brick going up over mesh"}, {"src": "images/elmira/brick-3-after-steps.jpg", "label": "After", "caption": "Rebuilt brick steps with railing"}, {"src": "images/elmira/brick-4-after.jpg", "label": "After", "caption": "Finished brick lower exterior"}]}, "paver-patio": {"title": "Paver Patio & Walkway", "photos": [{"src": "images/elmira/paver-1-before.jpg", "label": "Before", "caption": "Old broken patio surface"}, {"src": "images/elmira/paver-3-during-laying.jpg", "label": "During", "caption": "Pavers being laid"}, {"src": "images/elmira/paver-4-after-walkway.jpg", "label": "After", "caption": "Finished paver walkway"}, {"src": "images/elmira/paver-5-after.jpg", "label": "After", "caption": "Finished paver patio"}]}, "composite-deck": {"title": "Composite Deck & Stairs", "photos": [{"src": "images/elmira/deck-1-during-framing.jpg", "label": "During", "caption": "Deck framing underway"}, {"src": "images/elmira/deck-2-during-stairs.jpg", "label": "During", "caption": "Stair framing in place"}, {"src": "images/elmira/deck-3-after-surface.jpg", "label": "After", "caption": "Finished composite deck surface"}]}, "roof-replacement": {"title": "Full Roof Tear-Off & Re-Shingle", "photos": [{"src": "images/elmira/roof-1-before-tearoff.jpg", "label": "Before", "caption": "Old roof being torn off"}, {"src": "images/elmira/roof-2-during.jpg", "label": "During", "caption": "New shingles and ridge going on"}, {"src": "images/elmira/roof-3-after-side.jpg", "label": "After", "caption": "Finished roof, side view"}, {"src": "images/elmira/roof-4-after.jpg", "label": "After", "caption": "Completed new roof"}]}, "bathroom": {"title": "Bathroom Remodel", "photos": [{"src": "images/elmira/bathroom-2-after-tub.jpg", "label": "After", "caption": "Clawfoot tub on the new floor"}, {"src": "images/elmira/bathroom-3-after-floor.jpg", "label": "After", "caption": "Finished tub and flooring"}, {"src": "images/elmira/bathroom-4-after-vanity.jpg", "label": "After", "caption": "New vanity, toilet and flooring"}]}, "concrete-floor": {"title": "Interior Concrete Floor Pour", "photos": [{"src": "images/elmira/concrete-floor-1-before.jpg", "label": "Before", "caption": "Room prepared for the new floor"}, {"src": "images/elmira/concrete-floor-2-during-pour.jpg", "label": "During", "caption": "Concrete being placed and leveled"}, {"src": "images/elmira/concrete-floor-4-during-finish.jpg", "label": "During", "caption": "Smoothing the finish"}, {"src": "images/elmira/concrete-floor-5-after.jpg", "label": "After", "caption": "Finished smooth concrete floor"}]}, "concrete-patio": {"title": "Concrete Patio Slab", "photos": [{"src": "images/elmira/slab-1-before.jpg", "label": "Before", "caption": "Patio area before excavation"}, {"src": "images/elmira/slab-2-during-forms.jpg", "label": "During", "caption": "Forms set for the slab"}, {"src": "images/elmira/slab-3-during-gravel.jpg", "label": "During", "caption": "Gravel base in place"}, {"src": "images/elmira/slab-4-during-pour.jpg", "label": "During", "caption": "Concrete being screeded level"}, {"src": "images/elmira/slab-5-after.jpg", "label": "After", "caption": "Finished concrete patio slab"}]}, "door-siding": {"title": "Door Install & Siding Repair", "photos": [{"src": "images/elmira/door-1-during-siding.jpg", "label": "During", "caption": "Siding repair underway"}, {"src": "images/elmira/door-3-during-install.jpg", "label": "During", "caption": "New door being installed"}, {"src": "images/elmira/door-4-after.jpg", "label": "After", "caption": "Finished door and repaired siding"}, {"src": "images/elmira/door-5-after-interior.jpg", "label": "After", "caption": "New door from inside"}]}};
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lb-img'),lbTitle=document.getElementById('lb-title'),lbLabel=document.getElementById('lb-label'),lbCaption=document.getElementById('lb-caption'),lbCount=document.getElementById('lb-count');
+var current=null,index=0,lastFocus=null,touchX=null;
+function render(){var p=current.photos[index];lbImg.src=p.src;lbImg.alt=current.title+' — '+p.label+': '+p.caption;lbLabel.textContent=p.label;lbCaption.textContent=p.caption;lbCount.textContent=(index+1)+' of '+current.photos.length;}
+function openGallery(key){current=GALLERIES[key];if(!current)return;index=0;lastFocus=document.activeElement;lbTitle.textContent=current.title;lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';render();document.getElementById('lb-close').focus();}
+function closeGallery(){lb.classList.remove('open');lb.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+function step(d){index=(index+d+current.photos.length)%current.photos.length;render();}
+document.querySelectorAll('[data-gallery]').forEach(function(b){b.addEventListener('click',function(){openGallery(b.getAttribute('data-gallery'));});});
+document.getElementById('lb-close').addEventListener('click',closeGallery);
+document.getElementById('lb-prev').addEventListener('click',function(){step(-1);});
+document.getElementById('lb-next').addEventListener('click',function(){step(1);});
+lb.addEventListener('click',function(e){if(e.target===lb)closeGallery();});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeGallery();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+var stage=document.getElementById('lb-stage');
+stage.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
+stage.addEventListener('touchend',function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)step(dx<0?1:-1);touchX=null;},{passive:true});
+</script>
 </body>
 </html>
